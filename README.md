@@ -2,9 +2,10 @@
 
 ## A subtitle
 
-A *bulleted* list:
+A _bulleted_ list:
+
 - item 1
 - item 2
 - item 3
 
-An example of text with **bold** and *italic* fonts.  
+An example of text with **bold** and _italic_ fonts.
