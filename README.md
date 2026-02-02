@@ -2,8 +2,6 @@
 
 Project Name: **PocketCaddy**
 
-# PocketCaddie
-
 ## Project Proposal
 
 PocketCaddie is a Java desktop application that _helps golfers make better club and swing decisions based on their own practice data_. Users record carry distances for each club during practice, and the application maintains a current yardage estimate using recent averages. When playing on the course, the user can enter a target distance along with basic conditions (such as location, lie, elevation, and ground wetness), and PocketCaddie recommends an appropriate club and approximate swing power.
@@ -17,10 +15,8 @@ Key features I plan to include:
 - Viewing a summary of all clubs and their current yardages
 - Receiving a club and swing power recommendation based on distance and conditions
 
-A _bulleted_ list:
+## User Stories
 
-- item 1
-- item 2
-- item 3
-
-An example of text with **bold** and _italic_ fonts.
+- As a user, I want to be able to _record a practise shot_ for a _specific club_ (carry distance) so that my yardage estimates stay up to date
+- As a user, I want to be able to _view a list of all clubs_ and their _average carry distances_
+- As a user, I want to be able to _view the distance history_ for a _selected club_ so that I can see how consistent my yardages are over time
