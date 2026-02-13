@@ -29,9 +29,12 @@ public class RecommendationEngine {
             }
         }
 
+        if (bestClub == null) {
+            return null;
+        }
+
         int avg = bestClub.getRecentAverageYards();
         int power = (int) Math.round((double) targetDistance / avg * 100);
-
         return new Recommendation(bestClub.getType(), power);
     }
 }
