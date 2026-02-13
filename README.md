@@ -20,3 +20,4 @@ Key features I plan to include:
 - As a user, I want to be able to _record a practise shot_ for a _specific club_ (carry distance) so that my yardage estimates stay up to date
 - As a user, I want to be able to _view a list of all clubs_ and their _average carry distances_
 - As a user, I want to be able to _view the distance history_ for a _selected club_ so that I can see how consistent my yardages are over time
+- As a user, I want to be able to _get a club and swing power recommendation_ by entering a _target distance and conditions_
