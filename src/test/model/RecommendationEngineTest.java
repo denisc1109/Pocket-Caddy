@@ -43,4 +43,19 @@ public class RecommendationEngineTest {
         RecommendationEngine e = new RecommendationEngine();
         assertEquals(null, e.recommend(emptyBag, 150));
     }
+
+    @Test
+    public void testRecommendUpdatesBestClubWhenCloserFoundLater() {
+        Bag b = new Bag();
+        RecommendationEngine e = new RecommendationEngine();
+
+        // First candidate (diff 50)
+        b.getClub(ClubType.IRON_7).addShot(new PracticeShot(150));
+
+        // Later candidate is closer (diff 10)
+        b.getClub(ClubType.IRON_6).addShot(new PracticeShot(190));
+
+        Recommendation rec = e.recommend(b, 200);
+        assertEquals(ClubType.IRON_6, rec.getClubType());
+    }
 }
