@@ -1,5 +1,6 @@
 package model;
 
+import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
@@ -26,5 +27,11 @@ public class BagTest {
     public void testGetClubReturnsCorrectClub() {
         assertEquals(ClubType.IRON_7,
                 bag.getClub(ClubType.IRON_7).getType());
+    }
+
+    @Test
+    public void testGetClubNotFound() {
+        // null test?
+        assertNull(bag.getClub(null));
     }
 }
