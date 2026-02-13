@@ -36,4 +36,11 @@ public class RecommendationEngineTest {
         // If average is 180, power should be 100%
         assertEquals(100, rec.getPowerPercent());
     }
+
+    @Test
+    public void testRecommendNoDataReturnsNull() {
+        Bag emptyBag = new Bag();
+        RecommendationEngine e = new RecommendationEngine();
+        assertEquals(null, e.recommend(emptyBag, 150));
+    }
 }
