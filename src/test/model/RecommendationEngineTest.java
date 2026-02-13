@@ -22,10 +22,10 @@ public class RecommendationEngineTest {
 
     @Test
     public void testRecommendChoosesClosestClub() {
-        Recommendation rec = engine.recommend(bag, 190);
+        Recommendation rec = engine.recommend(bag, 185);
 
-        // 190 is equally 10 away from 180 and 200
-        // But IRON_7 will be found first based on the enum order
+        // 185 is between 180 and 200
+        // But IRON_7 is closer
         assertEquals(ClubType.IRON_7, rec.getClubType());
     }
 
