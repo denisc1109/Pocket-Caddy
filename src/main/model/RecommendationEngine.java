@@ -1,0 +1,17 @@
+package model;
+
+/**
+ * Computes club and swing power recommendations based on bag data.
+ * ONLY DISTANCE FOR PHASE 1
+ */
+public class RecommendationEngine {
+
+    /**
+     * REQUIRES: bag is not null; targetDistance > 0
+     * EFFECTS: returns a Recommendation containing the club whose recent
+     * average is closest to targetDistance and the suggested swing power percent
+     */
+    public Recommendation recommend(Bag bag, int targetDistance) {
+        return null; // stub
+    }
+}
