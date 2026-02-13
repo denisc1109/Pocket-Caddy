@@ -7,7 +7,7 @@ package model;
 public class RecommendationEngine {
 
     /**
-     * REQUIRES: bag is not null; targetDistance > 0
+     * REQUIRES: bag is not null and targetDistance > 0
      * EFFECTS: returns a Recommendation containing the club whose recent
      * average is closest to targetDistance and the suggested swing power percent
      */
