@@ -34,22 +34,55 @@ public class PocketCaddyApp {
      * EFFECTS: processes user commands until the user chooses to quit
      */
     private void runApp() {
-        // stub
+        boolean running = true;
+
+        while (running) {
+            displayMenu();
+            String command = input.nextLine().trim();
+            running = handleCommand(command);
+        }
+
+        System.out.println("Goodbye!");
     }
 
     /**
      * EFFECTS: displays the main menu options
      */
     private void displayMenu() {
-        // stub
+        System.out.println();
+        System.out.println("PocketCaddy Menu:");
+        System.out.println("1 - Record practice shot");
+        System.out.println("2 - List clubs and averages");
+        System.out.println("3 - View club shot history");
+        System.out.println("4 - Recommend club and power");
+        System.out.println("5 - Quit");
+        System.out.print("Enter choice: ");
     }
 
     /**
      * MODIFIES: this
      * EFFECTS: reads a command and executes the corresponding action
      */
-    private void handleCommand(String command) {
-        // stub
+    private boolean handleCommand(String command) {
+        switch (command) {
+            case "1":
+                doRecordShot();
+                break;
+            case "2":
+                doListClubs();
+                break;
+            case "3":
+                doViewHistory();
+                break;
+            case "4":
+                doRecommend();
+                break;
+            case "5":
+                return false;
+            default:
+                System.out.println("Invalid choice.");
+        }
+        return true;
     }
 
     /**
@@ -57,27 +90,89 @@ public class PocketCaddyApp {
      * EFFECTS: records a practice shot for a selected club
      */
     private void doRecordShot() {
-        // stub
+        ClubType type = promptClubType();
+        int yards = promptPositiveInt("Enter carry distance (yards): ");
+        bag.getClub(type).addShot(new PracticeShot(yards));
+        System.out.println("Recorded " + yards + " yards for " + type + ".");
     }
 
     /**
      * EFFECTS: prints all clubs and their recent average yardages
      */
     private void doListClubs() {
-        // stub
+        for (Club club : bag.getClubs()) {
+            System.out.println(club.getType() + " - avg: " + club.getRecentAverageYards());
+        }
     }
 
     /**
      * EFFECTS: prints the shot history for a selected club
      */
     private void doViewHistory() {
-        // stub
+        ClubType type = promptClubType();
+        List<PracticeShot> shots = bag.getClub(type).getShots();
+
+        if (shots.isEmpty()) {
+            System.out.println("No shots recorded for " + type + ".");
+            return;
+        }
+
+        System.out.println("Shot history for " + type + ":");
+        for (int i = 0; i < shots.size(); i++) {
+            System.out.println((i + 1) + ") " + shots.get(i).getYards());
+        }
     }
 
     /**
      * EFFECTS: recommends a club and swing power for a target distance
      */
     private void doRecommend() {
-        // stub
+        int target = promptPositiveInt("Enter target distance (yards): ");
+        Recommendation rec = engine.recommend(bag, target);
+
+        if (rec == null) {
+            System.out.println("No shot data recorded yet. Record some practice shots first.");
+            return;
+        }
+
+        System.out.println("Recommendation:");
+        System.out.println("Club: " + rec.getClubType());
+        System.out.println("Power: " + rec.getPowerPercent() + "%");
+    }
+
+    /**
+     * EFFECTS: prompts user for a club type until a valid one is entered
+     */
+    private ClubType promptClubType() {
+        while (true) {
+            System.out.print("Enter club type (example IRON_7, DRIVER, PW): ");
+            String raw = input.nextLine().trim().toUpperCase();
+
+            try {
+                return ClubType.valueOf(raw);
+            } catch (IllegalArgumentException e) {
+                System.out.println("Invalid club type. Try again.");
+            }
+        }
+    }
+
+    /**
+     * EFFECTS: prompts user for a positive integer until valid input is entered
+     */
+    private int promptPositiveInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String raw = input.nextLine().trim();
+
+            try {
+                int value = Integer.parseInt(raw);
+                if (value > 0) {
+                    return value;
+                }
+                System.out.println("Must be > 0.");
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number.");
+            }
+        }
     }
 }
