@@ -4,6 +4,7 @@ package model;
  * Computes club and swing power recommendations based on bag data.
  * ONLY DISTANCE FOR PHASE 1
  */
+
 public class RecommendationEngine {
 
     /**
@@ -12,6 +13,25 @@ public class RecommendationEngine {
      * average is closest to targetDistance and the suggested swing power percent
      */
     public Recommendation recommend(Bag bag, int targetDistance) {
-        return null; // stub
+        Club bestClub = null;
+        int bestDiff = Integer.MAX_VALUE;
+
+        for (Club club : bag.getClubs()) {
+            int avg = club.getRecentAverageYards();
+            if (avg == 0) {
+                continue;
+            }
+
+            int diff = Math.abs(targetDistance - avg);
+            if (diff < bestDiff) {
+                bestDiff = diff;
+                bestClub = club;
+            }
+        }
+
+        int avg = bestClub.getRecentAverageYards();
+        int power = (int) Math.round((double) targetDistance / avg * 100);
+
+        return new Recommendation(bestClub.getType(), power);
     }
 }
