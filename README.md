@@ -21,3 +21,5 @@ Key features I plan to include:
 - As a user, I want to be able to _view a list of all clubs_ and their _average carry distances_
 - As a user, I want to be able to _view the distance history_ for a _selected club_ so that I can see how consistent my yardages are over time
 - As a user, I want to be able to _get a club and swing power recommendation_ by entering a _target distance and conditions_
+- As a user, I want to be able to _save the entire state of my PocketCaddy application to file_, so hat I can resume later without losing my recorded practice data
+- As a user, I want to be able to _load the previously saved state of my PocketCaddy application from file_, so that I can continue exactly where I left off
