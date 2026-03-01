@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 import persistence.Writable;
 
@@ -46,6 +47,14 @@ public class Bag implements Writable {
 
     @Override
     public JSONObject toJson() {
-        return new JSONObject();
+        JSONObject json = new JSONObject();
+
+        JSONArray clubsArray = new JSONArray();
+        for (Club club : clubs) {
+            clubsArray.put(club.toJson());
+        }
+
+        json.put("clubs", clubsArray);
+        return json;
     }
 }
