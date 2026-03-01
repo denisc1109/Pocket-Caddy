@@ -4,7 +4,6 @@ import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import model.Bag;

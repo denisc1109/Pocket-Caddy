@@ -1,0 +1,6 @@
+{
+  "clubs": [
+    { "type": "IRON_7", "shots": [180, 182] },
+    { "type": "DRIVER", "shots": [250] }
+  ]
+}
