@@ -20,7 +20,7 @@ public class JsonWriter {
     /**
      * EFFECTS: Constructs writer to write to destination file
      */
-    public JsonWriter(String Destination) {
+    public JsonWriter(String destination) {
         this.destination = destination;
     }
 
