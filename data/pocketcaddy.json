@@ -1,0 +1,62 @@
+{"clubs": [
+    {
+        "type": "DRIVER",
+        "shots": []
+    },
+    {
+        "type": "WOOD_3",
+        "shots": []
+    },
+    {
+        "type": "WOOD_5",
+        "shots": []
+    },
+    {
+        "type": "HYBRID_3",
+        "shots": []
+    },
+    {
+        "type": "HYBRID_4",
+        "shots": []
+    },
+    {
+        "type": "IRON_4",
+        "shots": []
+    },
+    {
+        "type": "IRON_5",
+        "shots": []
+    },
+    {
+        "type": "IRON_6",
+        "shots": []
+    },
+    {
+        "type": "IRON_7",
+        "shots": [160]
+    },
+    {
+        "type": "IRON_8",
+        "shots": []
+    },
+    {
+        "type": "IRON_9",
+        "shots": []
+    },
+    {
+        "type": "PW",
+        "shots": []
+    },
+    {
+        "type": "GW",
+        "shots": []
+    },
+    {
+        "type": "SW",
+        "shots": []
+    },
+    {
+        "type": "LW",
+        "shots": []
+    }
+]}

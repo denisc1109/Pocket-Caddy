@@ -6,7 +6,11 @@ import model.ClubType;
 import model.PracticeShot;
 import model.Recommendation;
 import model.RecommendationEngine;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
 
@@ -16,8 +20,13 @@ import java.util.Scanner;
 public class PocketCaddyApp {
 
     private final Scanner input;
-    private final Bag bag;
+    private Bag bag;
     private final RecommendationEngine engine;
+
+    private static final String JSON_STORE = "./data/pocketcaddy.json";
+
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     /**
      * EFFECTS: runs the PocketCaddy console application
@@ -26,6 +35,10 @@ public class PocketCaddyApp {
         input = new Scanner(System.in);
         bag = new Bag();
         engine = new RecommendationEngine();
+
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
         runApp();
     }
 
@@ -56,6 +69,8 @@ public class PocketCaddyApp {
         System.out.println("3 - View club shot history");
         System.out.println("4 - Recommend club and power");
         System.out.println("5 - Quit");
+        System.out.println("6 - Save bag to file");
+        System.out.println("7 - Load bag from file");
         System.out.print("Enter choice: ");
     }
 
@@ -79,10 +94,41 @@ public class PocketCaddyApp {
                 break;
             case "5":
                 return false;
+            case "6":
+                doSave();
+                break;
+            case "7":
+                doLoad();
+                break;
             default:
                 System.out.println("Invalid choice.");
         }
         return true;
+    }
+
+    /**
+     * EFFECTS: saves current bag to file
+     */
+    private void doSave() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(bag);
+            jsonWriter.close();
+            System.out.println("Saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads bag from file
+    private void doLoad() {
+        try {
+            bag = jsonReader.read();
+            System.out.println("Loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
+        }
     }
 
     /**
