@@ -4,11 +4,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /**
  * Represents a golf bag containing the predetermined set of clubs used by
  * program.
  */
-public class Bag {
+public class Bag implements Writable {
 
     private final List<Club> clubs;
 
@@ -38,5 +42,10 @@ public class Bag {
             }
         }
         return null;
+    }
+
+    @Override
+    public JSONObject toJson() {
+        return new JSONObject();
     }
 }

@@ -4,11 +4,15 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.json.JSONObject;
+import org.json.JSONArray;
+import persistence.Writable;
+
 /**
  * Represents a golf club and the history of practise shots recorded for it
  * A club stores an arbitrary number of PracticeShot Objects
  */
-public class Club {
+public class Club implements Writable {
 
     public static final int RECENT_WINDOW = 10;
 
@@ -59,5 +63,19 @@ public class Club {
         }
 
         return (int) Math.round((double) sum / count);
+    }
+
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("type", type.toString());
+
+        JSONArray shotsArray = new JSONArray();
+        for (PracticeShot shot : shots) {
+            shotsArray.put(shot.getYards());
+        }
+
+        json.put("shots", shotsArray);
+        return json;
     }
 }
