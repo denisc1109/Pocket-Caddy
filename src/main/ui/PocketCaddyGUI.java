@@ -10,6 +10,7 @@ import model.ClubType;
 public class PocketCaddyGUI extends JFrame {
 
     private JList<ClubType> clubList;
+    private JTextArea outputArea;
 
     /*
      * EFFECTS: constructs main pocketcaddy GUI window
@@ -26,6 +27,9 @@ public class PocketCaddyGUI extends JFrame {
         setLayout(new BorderLayout());
         add(new JScrollPane(clubList), BorderLayout.WEST);
 
+        initializeOutputArea();
+        add(new JScrollPane(outputArea), BorderLayout.CENTER);
+
         setVisible(true);
     }
 
@@ -33,5 +37,12 @@ public class PocketCaddyGUI extends JFrame {
     private void initializeClubList() {
         clubList = new JList<>(ClubType.values());
         clubList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    }
+
+    // EFFECTS: initailize outpit area
+    private void initializeOutputArea() {
+        outputArea = new JTextArea();
+        outputArea.setEditable(false);
+        outputArea.setText("PocketCaddy ready");
     }
 }
