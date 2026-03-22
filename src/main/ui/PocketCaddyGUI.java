@@ -2,12 +2,28 @@ package ui;
 
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
+
+import model.Bag;
 import model.ClubType;
+import model.RecommendationEngine;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
+import model.Bag;
+import model.PracticeShot;
+import model.Recommendation;
+import model.ClubType;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 /**
  * Represents the main Gui window for PocketCady
  */
-public class PocketCaddyGUI extends JFrame {
+public class PocketCaddyGUI extends JFrame implements ActionListener {
 
     private JList<ClubType> clubList;
     private JTextArea outputArea;
@@ -17,6 +33,12 @@ public class PocketCaddyGUI extends JFrame {
     private JButton recommendButton;
     private JButton saveButton;
     private JButton loadButton;
+
+    private Bag bag;
+    private RecommendationEngine engine;
+    private static final String JSON_STORE = "./data/pocketcaddy.json";
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
 
     /*
      * EFFECTS: constructs main pocketcaddy GUI window
@@ -28,6 +50,16 @@ public class PocketCaddyGUI extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
+        bag = new Bag();
+        engine = new RecommendationEngine();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
+        bag = new Bag();
+        engine = new RecommendationEngine();
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
+
         initializeClubList();
 
         setLayout(new BorderLayout());
@@ -38,6 +70,11 @@ public class PocketCaddyGUI extends JFrame {
 
         initializeControls();
         add(createControlPanel(), BorderLayout.SOUTH);
+
+        viewHistoryButton.addActionListener(this);
+        recommendButton.addActionListener(this);
+        saveButton.addActionListener(this);
+        loadButton.addActionListener(this);
 
         setVisible(true);
     }
@@ -77,5 +114,84 @@ public class PocketCaddyGUI extends JFrame {
         panel.add(loadButton);
 
         return panel;
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Object source = e.getSource();
+
+        if (source == viewHistoryButton) {
+            doViewHistory();
+        } else if (source == recommendButton) {
+            doRecommend();
+        } else if (source == saveButton) {
+            doSave();
+        } else if (source == loadButton) {
+            doLoad();
+        }
+    }
+
+    /// EFFECTS: display shot history for club
+    private void doViewHistory() {
+        ClubType selected = clubList.getSelectedValue();
+
+        if (selected == null) {
+            outputArea.setText("Please select a club");
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("Shot history for ").append(selected).append(":\n");
+
+        if (bag.getClub(selected).getShots().isEmpty()) {
+            sb.append("No shots recorded.");
+        } else {
+            for (PracticeShot shot : bag.getClub(selected).getShots()) {
+                sb.append(shot.getYards()).append(" yards\n");
+            }
+        }
+
+        outputArea.setText(sb.toString());
+    }
+
+    // EFFECTS: displays recommendation for entered distance
+    private void doRecommend() {
+        try {
+            int distance = Integer.parseInt(distanceField.getText());
+            Recommendation recommendation = engine.recommend(bag, distance);
+
+            if (recommendation == null) {
+                outputArea.setText("No recommendation available. Record some shots first.");
+                return;
+            }
+
+            outputArea.setText("Recommended club: " + recommendation.getClubType()
+                    + "\nSuggested power: " + recommendation.getPowerPercent() + "%");
+        } catch (NumberFormatException e) {
+            outputArea.setText("Please enter a valid whole number distance.");
+        }
+    }
+
+    // EFFECTS: saves bag to file and displays result
+    private void doSave() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(bag);
+            jsonWriter.close();
+            outputArea.setText("Saved to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            outputArea.setText("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: loads bag from file and displays result
+    private void doLoad() {
+        try {
+            bag = jsonReader.read();
+            outputArea.setText("Loaded from " + JSON_STORE);
+        } catch (IOException e) {
+            outputArea.setText("Unable to read from file: " + JSON_STORE);
+        }
     }
 }
