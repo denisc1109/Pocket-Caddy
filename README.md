@@ -23,3 +23,11 @@ Key features I plan to include:
 - As a user, I want to be able to _get a club and swing power recommendation_ by entering a _target distance and conditions_
 - As a user, I want to be able to _save the entire state of my PocketCaddy application to file_, so hat I can resume later without losing my recorded practice data
 - As a user, I want to be able to _load the previously saved state of my PocketCaddy application from file_, so that I can continue exactly where I left off
+
+# Instructions for End User
+
+- You can view the panel that displays the Clubs(X) that have already been added to the Bag (Y) by viewing the list of clubs on the left side of the GUI
+- You can generate the first required action related to the user story "adding multiple Xs to a Y" by selecting a club and entering a shot distance, then clicking the "Add Shot" button
+- You can generate the second required action by entering a target distance and clicking the "Recommend" button to receive a club recommendation
+- You can save the state by clicking the "Save" button
+- You can reload the state by clicking the "Load" button
