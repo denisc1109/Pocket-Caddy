@@ -31,3 +31,4 @@ Key features I plan to include:
 - You can generate the second required action by entering a target distance and clicking the "Recommend" button to receive a club recommendation
 - You can save the state by clicking the "Save" button
 - You can reload the state by clicking the "Load" button
+- You can locate my visual component by observing the splash screen image that appears when the application starts.
