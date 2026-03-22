@@ -40,6 +40,9 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
     private JsonWriter jsonWriter;
     private JsonReader jsonReader;
 
+    private JTextField shotField;
+    private JButton addShotButton;
+
     /*
      * EFFECTS: constructs main pocketcaddy GUI window
      */
@@ -83,6 +86,10 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
     private void initializeClubList() {
         clubList = new JList<>(ClubType.values());
         clubList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+        shotField = new JTextField(8);
+        addShotButton = new JButton("Add Shot");
+        addShotButton.addActionListener(this);
     }
 
     // EFFECTS: initailize outpit area
@@ -106,6 +113,10 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
     private JPanel createControlPanel() {
         JPanel panel = new JPanel();
 
+        panel.add(new JLabel("Shot Yards:"));
+        panel.add(shotField);
+        panel.add(addShotButton);
+
         panel.add(new JLabel("Distance:"));
         panel.add(distanceField);
         panel.add(viewHistoryButton);
@@ -120,7 +131,9 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
 
-        if (source == viewHistoryButton) {
+        if (source == addShotButton) {
+            doAddShot();
+        } else if (source == viewHistoryButton) {
             doViewHistory();
         } else if (source == recommendButton) {
             doRecommend();
@@ -192,6 +205,25 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
             outputArea.setText("Loaded from " + JSON_STORE);
         } catch (IOException e) {
             outputArea.setText("Unable to read from file: " + JSON_STORE);
+        }
+    }
+
+    // MODIFIES: this
+    // EFFECTS: adds a practice shot to the selected club
+    private void doAddShot() {
+        ClubType selected = clubList.getSelectedValue();
+
+        if (selected == null) {
+            outputArea.setText("Please select a club.");
+            return;
+        }
+
+        try {
+            int yards = Integer.parseInt(shotField.getText());
+            bag.getClub(selected).addShot(new PracticeShot(yards));
+            outputArea.setText("Added " + yards + " yard shot to " + selected + ".");
+        } catch (NumberFormatException e) {
+            outputArea.setText("Please enter a valid whole number for shot yards.");
         }
     }
 }

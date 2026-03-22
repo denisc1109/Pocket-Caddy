@@ -25,15 +25,18 @@
     },
     {
         "type": "IRON_5",
-        "shots": []
+        "shots": [190]
     },
     {
         "type": "IRON_6",
-        "shots": []
+        "shots": [179]
     },
     {
         "type": "IRON_7",
-        "shots": [170]
+        "shots": [
+            160,
+            170
+        ]
     },
     {
         "type": "IRON_8",
