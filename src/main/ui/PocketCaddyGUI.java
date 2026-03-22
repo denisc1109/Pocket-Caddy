@@ -111,18 +111,23 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
 
     // EFFECTS: creates and return control panel
     private JPanel createControlPanel() {
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new GridLayout(2, 1));
 
-        panel.add(new JLabel("Shot Yards:"));
-        panel.add(shotField);
-        panel.add(addShotButton);
+        JPanel row1 = new JPanel();
+        row1.add(new JLabel("Shot Yards:"));
+        row1.add(shotField);
+        row1.add(addShotButton);
 
-        panel.add(new JLabel("Distance:"));
-        panel.add(distanceField);
-        panel.add(viewHistoryButton);
-        panel.add(recommendButton);
-        panel.add(saveButton);
-        panel.add(loadButton);
+        JPanel row2 = new JPanel();
+        row2.add(new JLabel("Distance:"));
+        row2.add(distanceField);
+        row2.add(viewHistoryButton);
+        row2.add(recommendButton);
+        row2.add(saveButton);
+        row2.add(loadButton);
+
+        panel.add(row1);
+        panel.add(row2);
 
         return panel;
     }
