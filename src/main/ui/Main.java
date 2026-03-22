@@ -1,12 +1,12 @@
 package ui;
 
 /**
- * Launches the PocketCaddy application.
+ * Launches the PocketCaddy GUI
  */
 
 public class Main {
 
     public static void main(String[] args) {
-        new PocketCaddyApp();
+        new PocketCaddyGUI();
     }
 }
