@@ -20,6 +20,11 @@ import persistence.JsonWriter;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import model.Event;
+import model.EventLog;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+
 /**
  * Represents the main Gui window for PocketCady
  */
@@ -79,7 +84,22 @@ public class PocketCaddyGUI extends JFrame implements ActionListener {
         saveButton.addActionListener(this);
         loadButton.addActionListener(this);
 
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                printEventLog();
+            }
+        });
+
         setVisible(true);
+    }
+
+    // EFFECTS: prints all logged events to console
+    private void printEventLog() {
+        for (Event event : EventLog.getInstance()) {
+            System.out.println(event.toString());
+            System.out.println();
+        }
     }
 
     // EFFECTS: club list w/ club types to use in the Jscroll
