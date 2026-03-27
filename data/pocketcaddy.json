@@ -5,7 +5,7 @@
     },
     {
         "type": "WOOD_3",
-        "shots": []
+        "shots": [321]
     },
     {
         "type": "WOOD_5",
@@ -17,7 +17,7 @@
     },
     {
         "type": "HYBRID_4",
-        "shots": []
+        "shots": [123]
     },
     {
         "type": "IRON_4",
@@ -25,18 +25,15 @@
     },
     {
         "type": "IRON_5",
-        "shots": [190]
+        "shots": []
     },
     {
         "type": "IRON_6",
-        "shots": [179]
+        "shots": []
     },
     {
         "type": "IRON_7",
-        "shots": [
-            160,
-            170
-        ]
+        "shots": [123]
     },
     {
         "type": "IRON_8",

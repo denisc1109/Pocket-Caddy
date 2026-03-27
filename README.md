@@ -32,3 +32,29 @@ Key features I plan to include:
 - You can save the state by clicking the "Save" button
 - You can reload the state by clicking the "Load" button
 - You can locate my visual component by observing the splash screen image that appears when the application starts.
+
+# Phase 4: Task 2
+
+Fri Mar 27 16:23:17 PDT 2026
+Added 123-yard shot to HYBRID_4
+
+Fri Mar 27 16:23:24 PDT 2026
+Added 321-yard shot to WOOD_3
+
+Fri Mar 27 16:23:28 PDT 2026
+Generated recommendation: WOOD_3 at 100% power for 321 yards
+
+Fri Mar 27 16:23:35 PDT 2026
+Saved bag to file.
+
+Fri Mar 27 16:23:37 PDT 2026
+Added 321-yard shot to WOOD_3
+
+Fri Mar 27 16:23:37 PDT 2026
+Added 123-yard shot to HYBRID_4
+
+Fri Mar 27 16:23:37 PDT 2026
+Added 123-yard shot to IRON_7
+
+Fri Mar 27 16:23:37 PDT 2026
+Loaded bag from file.
