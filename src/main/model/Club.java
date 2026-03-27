@@ -34,6 +34,8 @@ public class Club implements Writable {
      */
     public void addShot(PracticeShot shot) {
         shots.add(shot);
+        EventLog.getInstance().logEvent(
+                new Event("Added " + shot.getYards() + "-yard shot to " + type));
     }
 
     public List<PracticeShot> getShots() {

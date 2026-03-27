@@ -35,6 +35,11 @@ public class RecommendationEngine {
 
         int avg = bestClub.getRecentAverageYards();
         int power = (int) Math.round((double) targetDistance / avg * 100);
+
+        EventLog.getInstance().logEvent(
+                new Event("Generated recommendation: " + bestClub.getType()
+                        + " at " + power + "% power for " + targetDistance + " yards"));
+
         return new Recommendation(bestClub.getType(), power);
     }
 }

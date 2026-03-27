@@ -8,6 +8,9 @@ import org.json.JSONObject;
 
 import model.Bag;
 
+import model.Event;
+import model.EventLog;
+
 /**
  * Represents a writer that writes the JSON representation of a Bag to file.
  */
@@ -40,6 +43,8 @@ public class JsonWriter {
     public void write(Bag bag) {
         JSONObject json = bag.toJson();
         saveToFile(json.toString(TAB));
+
+        EventLog.getInstance().logEvent(new Event("Saved bag to file."));
     }
 
     /**

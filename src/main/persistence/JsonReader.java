@@ -14,6 +14,9 @@ import model.PracticeShot;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import model.Event;
+import model.EventLog;
+
 /**
  * Represents a reader that reads workroom from JSON data stored in file
  */
@@ -35,7 +38,9 @@ public class JsonReader {
     public Bag read() throws IOException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
-        return parseBag(jsonObject);
+        Bag bag = parseBag(jsonObject);
+        EventLog.getInstance().logEvent(new Event("Loaded bag from file."));
+        return bag;
     }
 
     // EFFECTS: parses Bag from JSON object and returns it
