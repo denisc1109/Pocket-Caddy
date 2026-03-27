@@ -58,3 +58,9 @@ Added 123-yard shot to IRON_7
 
 Fri Mar 27 16:23:37 PDT 2026
 Loaded bag from file.
+
+# Phase 4: Task 3
+
+One refactoring i would make is to reduce the responsibilities of the PocketCaddyGUI class. Currently, it handles both the user interface logic and directly interacts with the model and persistence layers. This makes the class large and harder to maintain. A better design would be to introduce a controller class that acts as an intermediary between the GUI and the model. The GUI would only be responsible for displaying information and capturing user input, while the controller would handle the logic of adding shots, generating recommendations, and saving/loading data.
+
+Another improvement would be to further encapsulate persistence related behavior. Currently, jsonreader and jsonwriter are used directly in multiple places. Introducing a higherlevel class could centralize file operations and simplify how saving and loading are handled across the application. tThis would reduce duplication and make it easier to change the persistence mechanism in the future without affecting other parts of the system.
